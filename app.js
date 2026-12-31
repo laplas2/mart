@@ -15,7 +15,15 @@ if (store) {
   if (n) {
     const [, m, d] = n.until.split("-").map(Number);
     store.classList.add("on"); store.title = [n.title, n.text].filter(Boolean).join("\n"); if (n.url) store.href = n.url;
-    $("b", store).textContent = n.title; $("small", store).textContent = `광고 · 스토어 소식 · ${n.until === today ? "오늘" : `${m}/${d}`}까지`;
+    $("b", store).textContent = n.title;
+    $("small", store).textContent = `광고 · ${store.dataset.name}` + (n.open ? "" : ` · ${n.until === today ? "오늘" : `${m}/${d}`}까지`);
+    if (n.image) {      // 공지 그림: 배너 안에 작게, 넓은 화면에서는 위쪽 오른쪽에 크게
+      const small = new Image(), big = store.cloneNode(false), pic = new Image(), tag = document.createElement("span");
+      small.src = pic.src = n.image; small.alt = ""; pic.alt = store.title; tag.textContent = "광고";
+      $("svg", store).replaceWith(small);
+      big.className = "promo"; big.append(pic, tag); ($(".fan") || $(".top .w")).append(big);
+      $(".fan")?.removeAttribute("aria-hidden");
+    }
   }
 }
 // 코너별로 보기
