@@ -21,15 +21,10 @@ nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .store.on{width:312px;background:var(--lime);color:var(--ink)}.store.on svg{color:var(--red)}.store.on small{color:#46552a;font-weight:600}
 .store.pic{height:78px;padding:0 12px;background:center/cover;overflow:hidden}
 .store.pic svg{display:none}.store.pic span{width:39%}.store.pic.right{justify-content:flex-end}
-.store.pic b{white-space:normal;font-size:16px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.store.pic b{white-space:pre-line;font-size:16px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .store.pic small{white-space:normal;font-size:11px;margin-bottom:2px}
 .store.pic.dark,.store.pic.dark small{color:#2c1f1c}.store.pic.light,.store.pic.light small{color:#fff}
 header:has(.store.pic) .w{height:96px}
-.promo{display:none;position:absolute;z-index:2}
-.promo img{height:100%;width:auto;max-width:300px;object-fit:cover;border-radius:12px;box-shadow:0 14px 34px #0007}
-.promo span{position:absolute;left:10px;top:10px;background:#14261fcc;color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
-@media(min-width:761px){.promo{display:block}.top .w{position:relative}.top .w:has(.promo){min-height:270px;padding-right:340px}.top .promo{right:20px;top:0;height:270px}
-.fan .promo{right:0;top:64px;height:330px}.fan:has(.promo)>img:nth-of-type(3){display:none}.fan:has(.promo)>img:nth-of-type(1){left:-4%}.fan:has(.promo)>img:nth-of-type(2){left:18%}}
 nav a{flex:none;padding:10px 12px;text-decoration:none;color:#c4d3cb;font-size:15px;font-weight:600;border-radius:99px}
 nav a:hover{color:#fff}
 nav a[aria-current]{background:var(--lime);color:var(--ink)}
