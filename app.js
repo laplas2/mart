@@ -8,6 +8,16 @@ for (const e of $$("[data-end]")) {
   e.classList.toggle("off", left < 0); e.classList.toggle("last", left >= 0 && left <= 1 && wait <= 0);
   if (left < 0) e.closest(".mart")?.classList.add("off");
 }
+// 스토어 배너: 오늘 진행 중인 공지가 있으면 그 내용으로 바꾼다
+const store = $(".store");
+if (store) {
+  const n = JSON.parse(store.dataset.notices).find(n => n.start <= today && today <= n.until);
+  if (n) {
+    const [, m, d] = n.until.split("-").map(Number);
+    store.classList.add("on"); store.title = [n.title, n.text].filter(Boolean).join("\n"); if (n.url) store.href = n.url;
+    $("b", store).textContent = n.title; $("small", store).textContent = `광고 · 스토어 소식 · ${n.until === today ? "오늘" : `${m}/${d}`}까지`;
+  }
+}
 // 코너별로 보기
 const tools = $(".tools");
 if (tools) tools.onclick = ev => {
