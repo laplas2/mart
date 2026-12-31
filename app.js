@@ -13,12 +13,15 @@ const store = $(".store");
 if (store) {
   const n = JSON.parse(store.dataset.notices).find(n => n.start <= today && today <= n.until);
   if (n) {
-    const [, m, d] = n.until.split("-").map(Number);
-    store.classList.add("on"); store.title = [n.title, n.text].filter(Boolean).join("\n"); if (n.url) store.href = n.url;
-    $("b", store).textContent = n.title;
-    $("small", store).textContent = (n.open ? "" : `${n.until === today ? "오늘" : `${m}/${d}`}까지 · `) + "광고";
-    if (n.wide) {       // 공지 그림을 배너 전체에 깔고, 비워 둔 쪽에 문구를 적는다
-      store.classList.add("pic", n.side, n.ink); store.style.backgroundImage = `url("${n.wide}")`;
+    store.classList.add("on"); if (n.url) store.href = n.url;
+    if (n.wide) {       // 문구까지 새긴 그림 배너
+      const pic = document.createElement("picture"), phone = document.createElement("source"), img = new Image();
+      phone.media = "(max-width:760px)"; phone.srcset = n.tall; img.src = n.wide; img.alt = `광고: ${n.title}`;
+      pic.append(phone, img); store.replaceChildren(pic); store.classList.add("pic");
+    } else {
+      const [, m, d] = n.until.split("-").map(Number);
+      $("b", store).textContent = n.title;
+      $("small", store).textContent = (n.open ? "" : `${n.until === today ? "오늘" : `${m}/${d}`}까지 · `) + "광고";
     }
   }
 }
