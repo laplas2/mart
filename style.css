@@ -88,7 +88,7 @@ section{padding-block:clamp(32px,5vw,56px)}
 .empty{color:var(--muted);padding:24px 0}
 dialog{border:0;padding:0;background:#0b1511;width:100vw;height:100dvh;max-width:none;max-height:none;color:#fff}
 dialog>div{height:100%;overflow:auto;text-align:center}
-dialog img{margin:auto;max-width:min(100%,1300px);cursor:zoom-out}
+dialog img{margin:auto;max-width:min(100%,1750px);cursor:zoom-out}
 dialog button{position:fixed;background:#fff;color:var(--ink);border:0;border-radius:99px;font:inherit;font-weight:800;min-width:48px;height:48px;cursor:pointer;box-shadow:0 2px 12px #0006}
 #x{right:16px;top:16px;padding:0 18px}#prev{left:12px;top:50%}#next{right:12px;top:50%}
 footer{background:var(--shelf);color:var(--muted);font-size:14px;padding-block:32px}
