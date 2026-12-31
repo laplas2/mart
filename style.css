@@ -91,6 +91,7 @@ dialog>div{height:100%;overflow:auto;text-align:center}
 dialog img{margin:auto;max-width:min(100%,1750px);cursor:zoom-out}
 dialog button{position:fixed;background:#fff;color:var(--ink);border:0;border-radius:99px;font:inherit;font-weight:800;min-width:48px;height:48px;cursor:pointer;box-shadow:0 2px 12px #0006}
 #x{right:16px;top:16px;padding:0 18px}#prev{left:12px;top:50%}#next{right:12px;top:50%}
+.contact p{max-width:60ch}.contact .act a{display:inline-block;background:var(--ink);color:#fff;border-color:var(--ink)}.form{display:block;width:100%;max-width:760px;height:1100px;border:1px solid var(--line);border-radius:12px;margin-block:16px}
 footer{background:var(--shelf);color:var(--muted);font-size:14px;padding-block:32px}
 footer p{margin:0 0 8px;max-width:75ch}
 [hidden]{display:none!important}
